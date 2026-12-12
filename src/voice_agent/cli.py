@@ -72,6 +72,7 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
             {"x-api-key": key, "anthropic-version": "2023-06-01"},
         ),
         "deepgram": ("https://api.deepgram.com/v1/projects", {"Authorization": f"Token {key}"}),
+        "groq": ("https://api.groq.com/openai/v1/models", {"Authorization": f"Bearer {key}"}),
         "cartesia": (
             "https://api.cartesia.ai/voices",
             {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},

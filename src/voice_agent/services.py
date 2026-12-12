@@ -42,6 +42,15 @@ def build_stt(cfg: AgentConfig):
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
         )
+    if cfg.stt_provider == "groq":
+        from pipecat.services.groq.stt import GroqSTTService
+
+        return GroqSTTService(
+            api_key=cfg.api_key("groq"),
+            settings=GroqSTTService.Settings(
+                **_drop_empty(model=model, language=_language(cfg.language))
+            ),
+        )
     raise ValueError(f"STT provider không hỗ trợ: {cfg.stt_provider}")
 
 

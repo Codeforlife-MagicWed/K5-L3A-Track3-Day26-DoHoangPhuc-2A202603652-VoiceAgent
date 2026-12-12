@@ -40,6 +40,16 @@ def test_bot_module_imports():
             "AnthropicLLMService",
             "CartesiaTTSService",
         ),
+        (
+            {
+                "STT_PROVIDER": "groq",
+                "GROQ_API_KEY": "gsk-test",
+                "STT_MODEL": "",
+            },
+            "GroqSTTService",
+            "OpenAILLMService",
+            "OpenAIRealtimeTTSService",
+        ),
     ],
 )
 def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):
